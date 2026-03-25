@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 
@@ -64,5 +65,56 @@ class LiveFootballScoreBoardTest {
         assertEquals("Mexico", sorted.get(2).getHomeTeam());
         assertEquals("Argentina", sorted.get(3).getHomeTeam());
         assertEquals("Germany", sorted.get(4).getHomeTeam());
+    }
+
+    @Test
+    void startMatchInitializesScoreToZero() {
+        Match match = scoreBoard.startMatch("Mexico", "Canada");
+        assertEquals(0, match.getHomeScore());
+        assertEquals(0, match.getAwayScore());
+    }
+
+    @Test
+    void startDuplicateMatchThrowsException() {
+        scoreBoard.startMatch("Mexico", "Canada");
+        assertThrows(IllegalArgumentException.class, () -> {
+            scoreBoard.startMatch("Mexico", "Canada");
+        });
+    }
+
+    @Test
+    void startMatchWithSameTeamThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            scoreBoard.startMatch("Mexico", "Mexico");
+        });
+    }
+
+    @Test
+    void updateScoreWithNegativeValuesThrowsException() {
+        scoreBoard.startMatch("Mexico", "Canada");
+        assertThrows(IllegalArgumentException.class, () -> {
+            scoreBoard.updateScore(-1, 5);
+        });
+    }
+
+    @Test
+    void finishNonExistentMatchThrowsException() {
+        Match match = new Match("Mexico", "Canada");
+        assertThrows(IllegalArgumentException.class, () -> {
+            scoreBoard.finishMatch(match);
+        });
+    }
+
+    @Test
+    void updateScoreWithoutAnyMatchThrowsException() {
+        assertThrows(IllegalStateException.class, () -> {
+            scoreBoard.updateScore(1, 0);
+        });
+    }
+
+    @Test
+    void getLiveMatchesSortedReturnsEmptyListWhenNoMatches() {
+        List<Match> sorted = scoreBoard.getLiveMatchesSorted();
+        assertEquals(0, sorted.size());
     }
 }
