@@ -1,18 +1,23 @@
 package code.challenge.scorebaord;
 
+import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 public class LiveFootballScoreBoard {
 
-    List<Match> matches = new ArrayList<>();
+    private List<Match> matches = new ArrayList<>();
 
 
-    public void startMatch(String homeTeamName, String awayTeamName) {
+    public Match startMatch(String homeTeamName, String awayTeamName) {
+        Match match = new Match (homeTeamName, awayTeamName);
+        matches.add(match);
+        return match;
     }
 
-    public Score updateScore(Match match, String team) {
-        return null;
+    public void updateScore(Integer homeScore, Integer awayScore) {
     }
 
     public void finishMatch(Match match) {
