@@ -10,12 +10,13 @@ import java.util.List;
 public class LiveFootballScoreBoard {
 
     private List<Match> matches = new ArrayList<>();
+    private long matchCounter = 0;
 
     public Match startMatch(String homeTeamName, String awayTeamName) {
         validateTeamNames(homeTeamName, awayTeamName);
         validateNoDuplicateMatch(homeTeamName, awayTeamName);
 
-        Match match = new Match(homeTeamName, awayTeamName);
+        Match match = new Match(homeTeamName, awayTeamName, matchCounter++);
         matches.add(match);
         return match;
     }
@@ -44,7 +45,7 @@ public class LiveFootballScoreBoard {
         return matches.stream()
                 .sorted(Comparator
                         .comparingInt(Match::getTotalScore).reversed()
-                        .thenComparing(Match::getCreationTime, Comparator.reverseOrder()))
+                        .thenComparing(Match::getStartOrder, Comparator.reverseOrder()))
                 .toList();
     }
 

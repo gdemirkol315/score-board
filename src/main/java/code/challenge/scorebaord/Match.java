@@ -3,8 +3,6 @@ package code.challenge.scorebaord;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Date;
-
 @Getter
 @Setter
 public class Match {
@@ -12,14 +10,18 @@ public class Match {
     private Integer homeScore;
     private String awayTeam;
     private Integer awayScore;
-    private Date creationTime;
+    private long startOrder;
 
     public Match(String homeTeam, String awayTeam) {
+        this(homeTeam, awayTeam, -1);
+    }
+
+    public Match(String homeTeam, String awayTeam, long startOrder) {
         this.homeTeam = homeTeam;
         this.awayTeam = awayTeam;
         this.homeScore = 0;
         this.awayScore = 0;
-        this.creationTime = new Date();
+        this.startOrder = startOrder;
     }
 
     public int getTotalScore() {
